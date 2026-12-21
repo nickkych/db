@@ -1,0 +1,4 @@
+company_name,legal_address,phone,order_count,order_amount,paid_amount,orders_per_month,last_order_date,last_order_amount,return_count,returned_amount
+Company Test 0004,"Krasnodar, office 4",+7-900-400-0004,27,34888.00,31885.00,2.70,2026-10-19 15:00:00,1976.00,2,3003.00
+Company Test 0008,"Krasnodar, office 8",+7-900-400-0008,28,34701.00,33407.00,2.80,2026-10-21 10:00:00,623.00,2,1294.00
+Company Test 0012,"Krasnodar, office 12",+7-900-400-0012,28,34665.00,33734.00,2.80,2026-10-21 12:00:00,724.00,1,931.00

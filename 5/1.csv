@@ -1,0 +1,4 @@
+product_name,product_group,article,manufacturer,stock_quantity,sold_quantity,sales_revenue,purchase_cost,profit,min_price,max_price
+Catalog item 001,Core,KB-001,North,0,521,62083.00,36470.00,25613.00,111.00,131.00
+Catalog item 002,Core,KB-002,North,70,892,118337.00,67340.00,50997.00,122.00,147.00
+Catalog item 003,Core,KB-003,North,50,558,81484.00,42560.00,38924.00,133.00,163.00
