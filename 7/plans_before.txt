@@ -1,0 +1,63 @@
+=== Продажи за день  /  до ===
+Sort  (cost=1011.84..1012.15 rows=122 width=63) (actual time=1.840..1.843 rows=53.00 loops=1)
+  Sort Key: (sum(((oi.quantity)::numeric * oi.sale_price))) DESC, p.article
+  Sort Method: quicksort  Memory: 27kB
+  Buffers: shared hit=312
+  ->  GroupAggregate  (cost=1003.75..1007.61 rows=122 width=63) (actual time=1.789..1.818 rows=53.00 loops=1)
+        Group Key: p.article
+        Buffers: shared hit=312
+        ->  Sort  (cost=1003.75..1004.14 rows=156 width=32) (actual time=1.776..1.780 rows=94.00 loops=1)
+              Sort Key: p.article
+              Sort Method: quicksort  Memory: 30kB
+              Buffers: shared hit=312
+              ->  Hash Join  (cost=5.04..998.07 rows=156 width=32) (actual time=0.582..1.748 rows=94.00 loops=1)
+                    Hash Cond: ((oi.article)::text = (p.article)::text)
+                    Buffers: shared hit=312
+                    ->  Nested Loop  (cost=0.29..992.90 rows=156 width=16) (actual time=0.541..1.691 rows=94.00 loops=1)
+                          Buffers: shared hit=310
+                          ->  Seq Scan on sales_order so  (cost=0.00..431.54 rows=67 width=8) (actual time=0.526..1.554 rows=47.00 loops=1)
+                                Filter: ((status = 'released'::order_status) AND ((order_date)::date = '2026-06-01'::date))
+                                Rows Removed by Filter: 14955
+                                Buffers: shared hit=169
+                          ->  Index Scan using order_item_pkey on order_item oi  (cost=0.29..8.36 rows=2 width=24) (actual time=0.002..0.003 rows=2.00 loops=47)
+                                Index Cond: (id_order = so.id_order)
+                                Index Searches: 47
+                                Buffers: shared hit=141
+                    ->  Hash  (cost=3.22..3.22 rows=122 width=23) (actual time=0.032..0.032 rows=122.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 15kB
+                          Buffers: shared hit=2
+                          ->  Seq Scan on product p  (cost=0.00..3.22 rows=122 width=23) (actual time=0.011..0.019 rows=122.00 loops=1)
+                                Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=127 read=1
+Planning Time: 0.570 ms
+Execution Time: 1.882 ms
+
+=== Заказы клиента  /  до ===
+Limit  (cost=634.21..634.23 rows=5 width=60) (actual time=0.756..0.757 rows=5.00 loops=1)
+  Buffers: shared hit=256
+  ->  Sort  (cost=634.21..634.29 rows=29 width=60) (actual time=0.756..0.756 rows=5.00 loops=1)
+        Sort Key: so.order_date DESC, so.id_order DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=256
+        ->  GroupAggregate  (cost=632.35..633.73 rows=29 width=60) (actual time=0.726..0.745 rows=29.00 loops=1)
+              Group Key: so.id_order
+              Buffers: shared hit=256
+              ->  Sort  (cost=632.35..632.52 rows=68 width=29) (actual time=0.721..0.723 rows=66.00 loops=1)
+                    Sort Key: so.id_order DESC
+                    Sort Method: quicksort  Memory: 28kB
+                    Buffers: shared hit=256
+                    ->  Nested Loop Left Join  (cost=0.29..630.28 rows=68 width=29) (actual time=0.017..0.710 rows=66.00 loops=1)
+                          Buffers: shared hit=256
+                          ->  Seq Scan on sales_order so  (cost=0.00..356.52 rows=29 width=20) (actual time=0.011..0.622 rows=29.00 loops=1)
+                                Filter: (id_customer = 2)
+                                Rows Removed by Filter: 14973
+                                Buffers: shared hit=169
+                          ->  Index Scan using order_item_pkey on order_item oi  (cost=0.29..9.42 rows=2 width=17) (actual time=0.002..0.003 rows=2.28 loops=29)
+                                Index Cond: (id_order = so.id_order)
+                                Index Searches: 29
+                                Buffers: shared hit=87
+Planning:
+  Buffers: shared hit=55
+Planning Time: 0.192 ms
+Execution Time: 0.777 ms
